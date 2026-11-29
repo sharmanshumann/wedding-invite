@@ -130,14 +130,24 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
-    /* Palace Corridor Archway Panning Layer */
-    .palace-arch-layer {
+/* Seamless 2-Arch Palace Corridor */
+    .palace-corridor {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      display: flex;
       z-index: 2;
       pointer-events: none;
-      will-change: transform, opacity;
-      transition: transform 0.95s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.5s ease;
+      will-change: transform;
+    }
+
+    .palace-arch-layer {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      flex-shrink: 0;
     }
 
     /* Hanging Vines gentle sway */
@@ -382,6 +392,7 @@
     <div id="ceremony-particles" class="absolute inset-0 z-11 pointer-events-none overflow-hidden"></div>
 
     <!-- PALACE ARCHWAY SVG LAYER (Pans horizontally like a palace corridor!) -->
+    <div id="palace-corridor" class="palace-corridor"> 
     <div id="palace-arch-layer" class="palace-arch-layer">
       <svg viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
         <defs>
@@ -563,7 +574,7 @@
         </g>
       </svg>
     </div>
-
+    </div>
     <!-- BUTTERFLY SWARM CONTAINER -->
     <div id="butterfly-layer" class="absolute inset-0 z-14 pointer-events-none"></div>
 
@@ -1153,22 +1164,24 @@
     }
 
     function panPalaceCorridor(direction) {
-      const arch = document.getElementById("palace-arch-layer");
-      const outX = direction >= 0 ? "-100%" : "100%";
-      const inX = direction >= 0 ? "100%" : "-100%";
-
-      arch.style.transition = "transform 0.75s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.45s ease";
-      arch.style.transform = `translateX(${outX})`;
-      arch.style.opacity = "0.2";
-
-      setTimeout(() => {
-        arch.style.transition = "none";
-        arch.style.transform = `translateX(${inX})`;
-        void arch.offsetWidth;
-        arch.style.transition = "transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease";
-        arch.style.transform = "translateX(0%)";
-        arch.style.opacity = "1";
-      }, 760);
+      const corridor = document.getElementById("palace-corridor");
+      if (direction >= 0) {
+        corridor.style.transition = "none";
+        corridor.style.transform = "translateX(0%)";
+        void corridor.offsetWidth;
+        corridor.style.transition = "transform 1.35s cubic-bezier(0.45, 0, 0.25, 1)";
+        corridor.style.transform = "translateX(-50%)";
+        setTimeout(() => {
+          corridor.style.transition = "none";
+          corridor.style.transform = "translateX(0%)";
+        }, 1360);
+      } else {
+        corridor.style.transition = "none";
+        corridor.style.transform = "translateX(-50%)";
+        void corridor.offsetWidth;
+        corridor.style.transition = "transform 1.35s cubic-bezier(0.45, 0, 0.25, 1)";
+        corridor.style.transform = "translateX(0%)";
+      }
     }
 
     function updateLiveCountdown() {
@@ -1474,6 +1487,10 @@
       document.getElementById("crest-initials").textContent = CONFIG.SEAL_INITIALS;
       document.getElementById("crest-hashtag").textContent = CONFIG.HASHTAG;
       document.title = CONFIG.COUPLE_NAMES + " — Wedding Invitation";
+      const corridor = document.getElementById("palace-corridor");
+      const archClone = document.getElementById("palace-arch-layer").cloneNode(true);
+      archClone.id = "palace-arch-layer-2";
+      corridor.appendChild(archClone);
       await fetchEventsFromSheet();
       spawnAmbientButterflies();
       setupControls();
