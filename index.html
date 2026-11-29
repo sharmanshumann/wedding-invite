@@ -811,7 +811,7 @@
       SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUyWQSy-S995BP0kDzQpwuIw00jHP0UEfJYK_1270I8cgyG4jSQS3pT86TzTO4cx9EGkFFwRmAQ7Ko/pub?gid=0&single=true&output=csv",
 
       // Optional: Paste an MP3 link if you want a custom song instead of the built-in flute melody
-      MUSIC_URL: "",
+      MUSIC_URL: "https://sharmanshumann.github.io/wedding-invite/music.mp3",
 
       // Optional: Paste a Google Form link if you want "RSVP" to open your Google Form
       GOOGLE_FORM_RSVP_URL: "",
@@ -888,14 +888,21 @@
       icon.setAttribute("data-lucide", musicOn ? "volume-2" : "volume-x");
       if (window.lucide) lucide.createIcons();
 
-      if (CONFIG.MUSIC_URL && CONFIG.MUSIC_URL.startsWith("http")) {
+     if (CONFIG.MUSIC_URL && CONFIG.MUSIC_URL.startsWith("http")) {
         if (!customAudio) {
           customAudio = new Audio(CONFIG.MUSIC_URL);
           customAudio.loop = true;
           customAudio.volume = 0.45;
         }
-        if (musicOn) customAudio.play().catch(() => {});
-        else customAudio.pause();
+        if (musicOn) {
+          customAudio.play().catch(() => {
+            musicOn = false;
+            icon.setAttribute("data-lucide", "volume-x");
+            if (window.lucide) lucide.createIcons();
+          });
+        } else {
+          customAudio.pause();
+        }
         return;
       }
 
@@ -1498,6 +1505,12 @@
       updateNavigationUI();
       scheduleNextAuto();
       if (window.lucide) lucide.createIcons();
+      toggleMusic(true);
+      const unlockAudio = () => {
+        if (!musicOn) toggleMusic(true);
+      };
+      document.addEventListener("pointerdown", unlockAudio, { once: true });
+      document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
     });
   </script>
 </body>
