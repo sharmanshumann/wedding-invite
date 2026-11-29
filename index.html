@@ -1512,6 +1512,25 @@
       };
       document.addEventListener("pointerdown", unlockAudio, { once: true });
       document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+      const stopMusicOnLeave = () => {
+        if (customAudio) customAudio.pause();
+        stopAmbientMelody();
+        if (audioCtx && audioCtx.state === "running") {
+          audioCtx.suspend().catch(() => {});
+        }
+        musicOn = false;
+        const icon = document.getElementById("music-icon");
+        if (icon) {
+          icon.setAttribute("data-lucide", "volume-x");
+          if (window.lucide) lucide.createIcons();
+        }
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopMusicOnLeave();
+      });
+      window.addEventListener("pagehide", stopMusicOnLeave);
+      window.addEventListener("beforeunload", stopMusicOnLeave);
     });
   </script>
 </body>
