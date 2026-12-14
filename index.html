@@ -18,7 +18,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -30,7 +30,7 @@
       --gold: #b48a3e;
       --gold-deep: #8d6824;
       --sage: #6a8d73;
-      --ink: #3a2b24;
+      --ink: #2b1e18;
     }
 
     * {
@@ -131,7 +131,7 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
-/* Seamless 2-Arch Palace Corridor */
+    /* Seamless 2-Arch Palace Corridor */
     .palace-corridor {
       position: absolute;
       top: 0;
@@ -227,7 +227,7 @@
     /* Couple Walking Container (Moves LEFT to RIGHT!) */
     .couple-track {
       position: absolute;
-      bottom: 68px;
+      bottom: 66px;
       left: 0;
       z-index: 12;
       pointer-events: none;
@@ -298,9 +298,9 @@
     /* Event Text Card inside Archway */
     .arch-content {
       position: absolute;
-      top: 12%;
-      left: 11%;
-      right: 11%;
+      top: 10.5%;
+      left: 9.5%;
+      right: 9.5%;
       z-index: 15;
       text-align: center;
       transition: opacity 0.65s ease, transform 0.65s ease;
@@ -323,26 +323,26 @@
     <!-- TOP CONTROLS BAR -->
     <header class="absolute top-3 left-3 right-3 z-40 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5">
-        <button id="play-pause-btn" title="Play / Pause" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-amber-300/60 text-xs font-medium text-stone-700 shadow-sm hover:bg-white transition">
-          <i id="play-pause-icon" data-lucide="pause" class="w-3.5 h-3.5 text-amber-800"></i>
+        <button id="play-pause-btn" title="Play / Pause" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
+          <i id="play-pause-icon" data-lucide="pause" class="w-4 h-4 text-amber-800"></i>
           <span id="play-pause-label">Pause</span>
         </button>
-        <button id="music-btn" title="Music On/Off" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-amber-300/60 text-xs font-medium text-stone-700 shadow-sm hover:bg-white transition">
-          <i id="music-icon" data-lucide="volume-x" class="w-3.5 h-3.5 text-amber-800"></i>
+        <button id="music-btn" title="Music On/Off" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
+          <i id="music-icon" data-lucide="volume-x" class="w-4 h-4 text-amber-800"></i>
           <span id="music-label" class="hidden sm:inline">Music</span>
         </button>
-        <span id="scene-badge" class="px-2.5 py-1.5 rounded-full bg-white/80 backdrop-blur border border-amber-200 text-[11px] font-medium text-stone-600">
+        <span id="scene-badge" class="px-3 py-1.5 rounded-full bg-white/85 backdrop-blur border border-amber-200 text-xs font-semibold text-stone-700">
           Intro
         </span>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <button id="all-events-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-amber-300/60 text-xs font-medium text-stone-700 shadow-sm hover:bg-white transition">
-          <i data-lucide="list" class="w-3.5 h-3.5 text-amber-800"></i>
+        <button id="all-events-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
+          <i data-lucide="list" class="w-4 h-4 text-amber-800"></i>
           <span>Events</span>
         </button>
-        <button id="open-rsvp-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#8d6824] text-amber-50 text-xs font-medium shadow-sm hover:bg-[#75541a] transition">
-          <i data-lucide="mail-check" class="w-3.5 h-3.5"></i>
+        <button id="open-rsvp-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8d6824] text-amber-50 text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#75541a] transition">
+          <i data-lucide="mail-check" class="w-4 h-4"></i>
           <span>RSVP</span>
         </button>
       </div>
@@ -380,11 +380,11 @@
           <text id="crest-initials" x="130" y="152" text-anchor="middle" fill="#4f745a" font-family="Cormorant Garamond, Georgia, serif" font-size="54" font-weight="600" letter-spacing="2"></text>
         </svg>
 
-        <p id="crest-hashtag" class="font-serif-royal text-xl tracking-wide text-stone-700 -mt-2"></p>
+        <p id="crest-hashtag" class="font-serif-royal text-2xl font-semibold tracking-wide text-stone-800 -mt-2"></p>
 
-        <button id="start-journey-btn" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#8d6824] text-amber-50 text-xs font-medium tracking-wide shadow hover:bg-[#75541a] transition">
+        <button id="start-journey-btn" class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8d6824] text-amber-50 text-sm sm:text-base font-semibold tracking-wide shadow-md hover:bg-[#75541a] transition">
           <span>Enter Celebration</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </div>
     </section>
@@ -392,190 +392,191 @@
     <!-- CEREMONY PARTICLES (PETALS / SPARKLES) -->
     <div id="ceremony-particles" class="absolute inset-0 z-11 pointer-events-none overflow-hidden"></div>
 
-    <!-- PALACE ARCHWAY SVG LAYER (Pans horizontally like a palace corridor!) -->
-    <div id="palace-corridor" class="palace-corridor"> 
-    <div id="palace-arch-layer" class="palace-arch-layer">
-      <svg viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-        <defs>
-          <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f2d5bd" />
-            <stop offset="100%" stop-color="#d7a786" />
-          </linearGradient>
-          <linearGradient id="pillarGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#a8704e" />
-            <stop offset="22%" stop-color="#d8aa88" />
-            <stop offset="48%" stop-color="#f3d9c3" />
-            <stop offset="78%" stop-color="#c99370" />
-            <stop offset="100%" stop-color="#9b6342" />
-          </linearGradient>
-        </defs>
+    <!-- SEAMLESS 2-ARCH PALACE CORRIDOR -->
+    <div id="palace-corridor" class="palace-corridor">
+      <div id="palace-arch-layer" class="palace-arch-layer">
+        <svg viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <defs>
+            <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f2d5bd" />
+              <stop offset="100%" stop-color="#d7a786" />
+            </linearGradient>
+            <linearGradient id="pillarGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#a8704e" />
+              <stop offset="22%" stop-color="#d8aa88" />
+              <stop offset="48%" stop-color="#f3d9c3" />
+              <stop offset="78%" stop-color="#c99370" />
+              <stop offset="100%" stop-color="#9b6342" />
+            </linearGradient>
+          </defs>
 
-        <!-- Scalloped Palace Arch Frame -->
-        <path d="M0,0 L480,0 L480,220 L432,220 C425,155 390,115 355,112 C345,92 325,82 305,86 C292,66 268,58 240,42 C212,58 188,66 175,86 C155,82 135,92 125,112 C90,115 55,155 48,220 L0,220 Z" fill="url(#archGrad)" stroke="#b88463" stroke-width="2" />
+          <!-- Scalloped Palace Arch Frame -->
+          <path d="M0,0 L480,0 L480,220 L432,220 C425,155 390,115 355,112 C345,92 325,82 305,86 C292,66 268,58 240,42 C212,58 188,66 175,86 C155,82 135,92 125,112 C90,115 55,155 48,220 L0,220 Z" fill="url(#archGrad)" stroke="#b88463" stroke-width="2" />
 
-        <!-- Radiating Sandstone Lotus Petals in Top Spandrels -->
-        <g fill="#e6be9f" stroke="#bd8866" stroke-width="1.2" opacity="0.82">
-          <path d="M128,48 Q105,12 142,2 Q155,25 148,46 Z" />
-          <path d="M102,65 Q70,38 96,12 Q120,28 122,52 Z" />
-          <path d="M78,92 Q40,72 56,42 Q84,52 94,76 Z" />
-          <path d="M56,128 Q16,118 24,84 Q54,88 68,110 Z" />
-          <path d="M352,48 Q375,12 338,2 Q325,25 332,46 Z" />
-          <path d="M378,65 Q410,38 384,12 Q360,28 358,52 Z" />
-          <path d="M402,92 Q440,72 424,42 Q396,52 386,76 Z" />
-          <path d="M424,128 Q464,118 456,84 Q426,88 412,110 Z" />
-        </g>
+          <!-- Radiating Sandstone Lotus Petals in Top Spandrels -->
+          <g fill="#e6be9f" stroke="#bd8866" stroke-width="1.2" opacity="0.82">
+            <path d="M128,48 Q105,12 142,2 Q155,25 148,46 Z" />
+            <path d="M102,65 Q70,38 96,12 Q120,28 122,52 Z" />
+            <path d="M78,92 Q40,72 56,42 Q84,52 94,76 Z" />
+            <path d="M56,128 Q16,118 24,84 Q54,88 68,110 Z" />
+            <path d="M352,48 Q375,12 338,2 Q325,25 332,46 Z" />
+            <path d="M378,65 Q410,38 384,12 Q360,28 358,52 Z" />
+            <path d="M402,92 Q440,72 424,42 Q396,52 386,76 Z" />
+            <path d="M424,128 Q464,118 456,84 Q426,88 412,110 Z" />
+          </g>
 
-        <!-- Outer Pointed Arch Ribbed / Beaded Molding -->
-        <path d="M26,220 C34,132 104,52 240,16 C376,52 446,132 454,220" fill="none" stroke="#b67d5b" stroke-width="9" opacity="0.55" />
-        <path d="M26,220 C34,132 104,52 240,16 C376,52 446,132 454,220" fill="none" stroke="#f7e2ce" stroke-width="7" stroke-dasharray="2.5 3.5" opacity="0.85" />
-        <path d="M33,220 C41,138 108,60 240,24 C372,60 439,138 447,220" fill="none" stroke="#9e6745" stroke-width="1.6" />
+          <!-- Outer Pointed Arch Ribbed / Beaded Molding -->
+          <path d="M26,220 C34,132 104,52 240,16 C376,52 446,132 454,220" fill="none" stroke="#b67d5b" stroke-width="9" opacity="0.55" />
+          <path d="M26,220 C34,132 104,52 240,16 C376,52 446,132 454,220" fill="none" stroke="#f7e2ce" stroke-width="7" stroke-dasharray="2.5 3.5" opacity="0.85" />
+          <path d="M33,220 C41,138 108,60 240,24 C372,60 439,138 447,220" fill="none" stroke="#9e6745" stroke-width="1.6" />
 
-        <!-- Inner Carved Scalloped Arch Trim & Relief Shadow -->
-        <path d="M48,220 C55,155 90,115 125,112 C135,92 155,82 175,86 C188,66 212,58 240,42 C268,58 292,66 305,86 C325,82 345,92 355,112 C390,115 425,155 432,220" fill="none" stroke="#945b3a" stroke-width="4" opacity="0.75" />
-        <path d="M42,220 C49,149 85,107 121,104 C132,83 153,73 173,77 C187,56 212,48 240,32 C268,48 293,56 307,77 C327,73 348,83 359,104 C395,107 431,149 438,220" fill="none" stroke="#f5dec8" stroke-width="2.2" opacity="0.85" />
+          <!-- Inner Carved Scalloped Arch Trim & Relief Shadow -->
+          <path d="M48,220 C55,155 90,115 125,112 C135,92 155,82 175,86 C188,66 212,58 240,42 C268,58 292,66 305,86 C325,82 345,92 355,112 C390,115 425,155 432,220" fill="none" stroke="#945b3a" stroke-width="4" opacity="0.75" />
+          <path d="M42,220 C49,149 85,107 121,104 C132,83 153,73 173,77 C187,56 212,48 240,32 C268,48 293,56 307,77 C327,73 348,83 359,104 C395,107 431,149 438,220" fill="none" stroke="#f5dec8" stroke-width="2.2" opacity="0.85" />
 
-        <!-- Carved Shell Palmette Fans at Arch Cusps -->
-        <g fill="#f2d4b8" stroke="#a66f4d" stroke-width="1" opacity="0.9">
-          <path d="M240,32 Q232,22 225,28 Q230,36 240,32 Z" />
-          <path d="M240,32 Q248,22 255,28 Q250,36 240,32 Z" />
-          <path d="M175,77 L166,62 Q175,58 184,62 Z" />
-          <line x1="175" y1="77" x2="171" y2="61" stroke="#a66f4d" stroke-width="0.8" />
-          <line x1="175" y1="77" x2="179" y2="61" stroke="#a66f4d" stroke-width="0.8" />
-          <path d="M123,105 L110,92 Q119,86 128,90 Z" />
-          <line x1="123" y1="105" x2="116" y2="90" stroke="#a66f4d" stroke-width="0.8" />
-          <path d="M72,150 L56,142 Q61,132 72,135 Z" />
-          <path d="M305,77 L296,62 Q305,58 314,62 Z" />
-          <line x1="305" y1="77" x2="301" y2="61" stroke="#a66f4d" stroke-width="0.8" />
-          <line x1="305" y1="77" x2="309" y2="61" stroke="#a66f4d" stroke-width="0.8" />
-          <path d="M357,105 L352,90 Q361,86 370,92 Z" />
-          <line x1="357" y1="105" x2="364" y2="90" stroke="#a66f4d" stroke-width="0.8" />
-          <path d="M408,150 L408,135 Q419,132 424,142 Z" />
-        </g>
+          <!-- Carved Shell Palmette Fans at Arch Cusps -->
+          <g fill="#f2d4b8" stroke="#a66f4d" stroke-width="1" opacity="0.9">
+            <path d="M240,32 Q232,22 225,28 Q230,36 240,32 Z" />
+            <path d="M240,32 Q248,22 255,28 Q250,36 240,32 Z" />
+            <path d="M175,77 L166,62 Q175,58 184,62 Z" />
+            <line x1="175" y1="77" x2="171" y2="61" stroke="#a66f4d" stroke-width="0.8" />
+            <line x1="175" y1="77" x2="179" y2="61" stroke="#a66f4d" stroke-width="0.8" />
+            <path d="M123,105 L110,92 Q119,86 128,90 Z" />
+            <line x1="123" y1="105" x2="116" y2="90" stroke="#a66f4d" stroke-width="0.8" />
+            <path d="M72,150 L56,142 Q61,132 72,135 Z" />
+            <path d="M305,77 L296,62 Q305,58 314,62 Z" />
+            <line x1="305" y1="77" x2="301" y2="61" stroke="#a66f4d" stroke-width="0.8" />
+            <line x1="305" y1="77" x2="309" y2="61" stroke="#a66f4d" stroke-width="0.8" />
+            <path d="M357,105 L352,90 Q361,86 370,92 Z" />
+            <line x1="357" y1="105" x2="364" y2="90" stroke="#a66f4d" stroke-width="0.8" />
+            <path d="M408,150 L408,135 Q419,132 424,142 Z" />
+          </g>
 
-        <!-- Delicate Fern Leaves Peeking from Behind Left Arch -->
-        <g opacity="0.82" fill="#6b8f64">
-          <path d="M56,215 Q68,185 84,165" stroke="#577850" stroke-width="1.5" fill="none" />
-          <ellipse cx="64" cy="198" rx="6" ry="2.2" transform="rotate(-35 64 198)" />
-          <ellipse cx="72" cy="184" rx="6" ry="2.2" transform="rotate(-35 72 184)" />
-          <ellipse cx="79" cy="172" rx="5" ry="2" transform="rotate(-35 79 172)" />
-          <ellipse cx="71" cy="202" rx="5.5" ry="2" transform="rotate(15 71 202)" />
-          <ellipse cx="78" cy="189" rx="5.5" ry="2" transform="rotate(15 78 189)" />
-        </g>
+          <!-- Delicate Fern Leaves Peeking from Behind Left Arch -->
+          <g opacity="0.82" fill="#6b8f64">
+            <path d="M56,215 Q68,185 84,165" stroke="#577850" stroke-width="1.5" fill="none" />
+            <ellipse cx="64" cy="198" rx="6" ry="2.2" transform="rotate(-35 64 198)" />
+            <ellipse cx="72" cy="184" rx="6" ry="2.2" transform="rotate(-35 72 184)" />
+            <ellipse cx="79" cy="172" rx="5" ry="2" transform="rotate(-35 79 172)" />
+            <ellipse cx="71" cy="202" rx="5.5" ry="2" transform="rotate(15 71 202)" />
+            <ellipse cx="78" cy="189" rx="5.5" ry="2" transform="rotate(15 78 189)" />
+          </g>
 
-        <!-- Left Sandstone Pillar -->
-        <g>
-          <rect x="0" y="215" width="48" height="475" fill="url(#pillarGrad)" />
-          <line x1="9" y1="255" x2="9" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
-          <line x1="17" y1="255" x2="17" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
-          <line x1="24" y1="255" x2="24" y2="650" stroke="#8f5b3d" stroke-width="1.2" opacity="0.55" />
-          <line x1="32" y1="255" x2="32" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
-          <line x1="39" y1="255" x2="39" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
-          <rect x="0" y="215" width="48" height="10" fill="#a8704e" stroke="#7d4c2f" stroke-width="0.8" />
-          <rect x="2" y="225" width="44" height="8" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
-          <path d="M2,233 Q9,246 16,233 Q24,248 32,233 Q39,246 46,233 Z" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
-          <circle cx="10" cy="252" r="2.2" fill="#d9b26f" />
-          <circle cx="24" cy="252" r="2.2" fill="#d9b26f" />
-          <circle cx="38" cy="252" r="2.2" fill="#d9b26f" />
-          <path d="M9,310 C9,290 39,290 39,310 L39,382 L9,382 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
-          <path d="M13,314 C13,299 35,299 35,314 L35,377 L13,377 Z" fill="#7c4b30" />
-          <path d="M13,335 L35,355 M35,335 L13,355 M13,355 L35,375 M35,355 L13,375" stroke="#c89b3c" stroke-width="0.8" opacity="0.65" />
-          <polygon points="24,315 29,326 24,337 19,326" fill="#d9b26f" opacity="0.9" />
-          <rect x="3" y="410" width="42" height="12" rx="2" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
-          <path d="M7,416 L41,416" stroke="#f3d7a3" stroke-width="1" stroke-dasharray="3 2" />
-          <path d="M9,465 C9,445 39,445 39,465 L39,538 L9,538 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
-          <path d="M13,469 C13,454 35,454 35,469 L35,533 L13,533 Z" fill="#7c4b30" />
-          <circle cx="24" cy="495" r="7" fill="none" stroke="#d9b26f" stroke-width="1" />
-          <circle cx="24" cy="495" r="3" fill="#d9b26f" />
-          <path d="M17,515 Q24,506 31,515 Q24,524 17,515 Z" fill="#c89b3c" opacity="0.8" />
-          <rect x="3" y="646" width="42" height="8" rx="1" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
-          <path d="M2,668 Q12,652 24,668 Q36,652 46,668 L48,690 L0,690 Z" fill="#a8704e" stroke="#7d4c2f" stroke-width="1" />
-          <line x1="47" y1="215" x2="47" y2="690" stroke="#7d4c2f" stroke-width="1.3" />
-        </g>
+          <!-- Left Sandstone Pillar -->
+          <g>
+            <rect x="0" y="215" width="48" height="475" fill="url(#pillarGrad)" />
+            <line x1="9" y1="255" x2="9" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
+            <line x1="17" y1="255" x2="17" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
+            <line x1="24" y1="255" x2="24" y2="650" stroke="#8f5b3d" stroke-width="1.2" opacity="0.55" />
+            <line x1="32" y1="255" x2="32" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
+            <line x1="39" y1="255" x2="39" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
+            <rect x="0" y="215" width="48" height="10" fill="#a8704e" stroke="#7d4c2f" stroke-width="0.8" />
+            <rect x="2" y="225" width="44" height="8" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
+            <path d="M2,233 Q9,246 16,233 Q24,248 32,233 Q39,246 46,233 Z" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
+            <circle cx="10" cy="252" r="2.2" fill="#d9b26f" />
+            <circle cx="24" cy="252" r="2.2" fill="#d9b26f" />
+            <circle cx="38" cy="252" r="2.2" fill="#d9b26f" />
+            <path d="M9,310 C9,290 39,290 39,310 L39,382 L9,382 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
+            <path d="M13,314 C13,299 35,299 35,314 L35,377 L13,377 Z" fill="#7c4b30" />
+            <path d="M13,335 L35,355 M35,335 L13,355 M13,355 L35,375 M35,355 L13,375" stroke="#c89b3c" stroke-width="0.8" opacity="0.65" />
+            <polygon points="24,315 29,326 24,337 19,326" fill="#d9b26f" opacity="0.9" />
+            <rect x="3" y="410" width="42" height="12" rx="2" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
+            <path d="M7,416 L41,416" stroke="#f3d7a3" stroke-width="1" stroke-dasharray="3 2" />
+            <path d="M9,465 C9,445 39,445 39,465 L39,538 L9,538 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
+            <path d="M13,469 C13,454 35,454 35,469 L35,533 L13,533 Z" fill="#7c4b30" />
+            <circle cx="24" cy="495" r="7" fill="none" stroke="#d9b26f" stroke-width="1" />
+            <circle cx="24" cy="495" r="3" fill="#d9b26f" />
+            <path d="M17,515 Q24,506 31,515 Q24,524 17,515 Z" fill="#c89b3c" opacity="0.8" />
+            <rect x="3" y="646" width="42" height="8" rx="1" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
+            <path d="M2,668 Q12,652 24,668 Q36,652 46,668 L48,690 L0,690 Z" fill="#a8704e" stroke="#7d4c2f" stroke-width="1" />
+            <line x1="47" y1="215" x2="47" y2="690" stroke="#7d4c2f" stroke-width="1.3" />
+          </g>
 
-        <!-- Right Sandstone Pillar -->
-        <g>
-          <rect x="432" y="215" width="48" height="475" fill="url(#pillarGrad)" />
-          <line x1="441" y1="255" x2="441" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
-          <line x1="449" y1="255" x2="449" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
-          <line x1="456" y1="255" x2="456" y2="650" stroke="#8f5b3d" stroke-width="1.2" opacity="0.55" />
-          <line x1="464" y1="255" x2="464" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
-          <line x1="471" y1="255" x2="471" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
-          <rect x="432" y="215" width="48" height="10" fill="#a8704e" stroke="#7d4c2f" stroke-width="0.8" />
-          <rect x="434" y="225" width="44" height="8" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
-          <path d="M434,233 Q441,246 448,233 Q456,248 464,233 Q471,246 478,233 Z" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
-          <circle cx="442" cy="252" r="2.2" fill="#d9b26f" />
-          <circle cx="456" cy="252" r="2.2" fill="#d9b26f" />
-          <circle cx="470" cy="252" r="2.2" fill="#d9b26f" />
-          <path d="M441,310 C441,290 471,290 471,310 L471,382 L441,382 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
-          <path d="M445,314 C445,299 467,299 467,314 L467,377 L445,377 Z" fill="#7c4b30" />
-          <path d="M445,335 L467,355 M467,335 L445,355 M445,355 L467,375 M467,355 L445,375" stroke="#c89b3c" stroke-width="0.8" opacity="0.65" />
-          <polygon points="456,315 461,326 456,337 451,326" fill="#d9b26f" opacity="0.9" />
-          <rect x="435" y="410" width="42" height="12" rx="2" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
-          <path d="M439,416 L473,416" stroke="#f3d7a3" stroke-width="1" stroke-dasharray="3 2" />
-          <path d="M441,465 C441,445 471,445 471,465 L471,538 L441,538 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
-          <path d="M445,469 C445,454 467,454 467,469 L467,533 L445,533 Z" fill="#7c4b30" />
-          <circle cx="456" cy="495" r="7" fill="none" stroke="#d9b26f" stroke-width="1" />
-          <circle cx="456" cy="495" r="3" fill="#d9b26f" />
-          <path d="M449,515 Q456,506 463,515 Q456,524 449,515 Z" fill="#c89b3c" opacity="0.8" />
-          <rect x="435" y="646" width="42" height="8" rx="1" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
-          <path d="M434,668 Q444,652 456,668 Q468,652 478,668 L480,690 L432,690 Z" fill="#a8704e" stroke="#7d4c2f" stroke-width="1" />
-          <line x1="433" y1="215" x2="433" y2="690" stroke="#7d4c2f" stroke-width="1.3" />
-        </g>
+          <!-- Right Sandstone Pillar -->
+          <g>
+            <rect x="432" y="215" width="48" height="475" fill="url(#pillarGrad)" />
+            <line x1="441" y1="255" x2="441" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
+            <line x1="449" y1="255" x2="449" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
+            <line x1="456" y1="255" x2="456" y2="650" stroke="#8f5b3d" stroke-width="1.2" opacity="0.55" />
+            <line x1="464" y1="255" x2="464" y2="650" stroke="#f6e3ce" stroke-width="0.9" opacity="0.55" />
+            <line x1="471" y1="255" x2="471" y2="650" stroke="#8f5b3d" stroke-width="1.1" opacity="0.5" />
+            <rect x="432" y="215" width="48" height="10" fill="#a8704e" stroke="#7d4c2f" stroke-width="0.8" />
+            <rect x="434" y="225" width="44" height="8" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
+            <path d="M434,233 Q441,246 448,233 Q456,248 464,233 Q471,246 478,233 Z" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
+            <circle cx="442" cy="252" r="2.2" fill="#d9b26f" />
+            <circle cx="456" cy="252" r="2.2" fill="#d9b26f" />
+            <circle cx="470" cy="252" r="2.2" fill="#d9b26f" />
+            <path d="M441,310 C441,290 471,290 471,310 L471,382 L441,382 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
+            <path d="M445,314 C445,299 467,299 467,314 L467,377 L445,377 Z" fill="#7c4b30" />
+            <path d="M445,335 L467,355 M467,335 L445,355 M445,355 L467,375 M467,355 L445,375" stroke="#c89b3c" stroke-width="0.8" opacity="0.65" />
+            <polygon points="456,315 461,326 456,337 451,326" fill="#d9b26f" opacity="0.9" />
+            <rect x="435" y="410" width="42" height="12" rx="2" fill="#b88463" stroke="#8f5b3d" stroke-width="0.9" />
+            <path d="M439,416 L473,416" stroke="#f3d7a3" stroke-width="1" stroke-dasharray="3 2" />
+            <path d="M441,465 C441,445 471,445 471,465 L471,538 L441,538 Z" fill="#b47b59" stroke="#f3d7a3" stroke-width="1.1" />
+            <path d="M445,469 C445,454 467,454 467,469 L467,533 L445,533 Z" fill="#7c4b30" />
+            <circle cx="456" cy="495" r="7" fill="none" stroke="#d9b26f" stroke-width="1" />
+            <circle cx="456" cy="495" r="3" fill="#d9b26f" />
+            <path d="M449,515 Q456,506 463,515 Q456,524 449,515 Z" fill="#c89b3c" opacity="0.8" />
+            <rect x="435" y="646" width="42" height="8" rx="1" fill="#c99371" stroke="#8f5b3d" stroke-width="0.8" />
+            <path d="M434,668 Q444,652 456,668 Q468,652 478,668 L480,690 L432,690 Z" fill="#a8704e" stroke="#7d4c2f" stroke-width="1" />
+            <line x1="433" y1="215" x2="433" y2="690" stroke="#7d4c2f" stroke-width="1.3" />
+          </g>
 
-        <!-- Hanging Vines -->
-        <g class="vine-sway">
-          <path d="M55,220 Q62,270 54,325" stroke="#5f7f5a" stroke-width="2" fill="none" />
-          <circle cx="57" cy="245" r="4" fill="#d99ca6" />
-          <circle cx="53" cy="285" r="3.5" fill="#73946c" />
-          <circle cx="56" cy="318" r="4" fill="#d99ca6" />
-        </g>
-        <g class="vine-sway" style="animation-delay: -2s;">
-          <path d="M425,220 Q418,280 426,340" stroke="#5f7f5a" stroke-width="2" fill="none" />
-          <circle cx="422" cy="255" r="4" fill="#d99ca6" />
-          <circle cx="426" cy="295" r="3.5" fill="#73946c" />
-          <circle cx="423" cy="332" r="4" fill="#d99ca6" />
-        </g>
+          <!-- Hanging Vines -->
+          <g class="vine-sway">
+            <path d="M55,220 Q62,270 54,325" stroke="#5f7f5a" stroke-width="2" fill="none" />
+            <circle cx="57" cy="245" r="4" fill="#d99ca6" />
+            <circle cx="53" cy="285" r="3.5" fill="#73946c" />
+            <circle cx="56" cy="318" r="4" fill="#d99ca6" />
+          </g>
+          <g class="vine-sway" style="animation-delay: -2s;">
+            <path d="M425,220 Q418,280 426,340" stroke="#5f7f5a" stroke-width="2" fill="none" />
+            <circle cx="422" cy="255" r="4" fill="#d99ca6" />
+            <circle cx="426" cy="295" r="3.5" fill="#73946c" />
+            <circle cx="423" cy="332" r="4" fill="#d99ca6" />
+          </g>
 
-        <!-- Lush Garden Foliage along Courtyard Edge -->
-        <g fill="#587a4e" opacity="0.92">
-          <circle cx="65" cy="662" r="32" />
-          <circle cx="110" cy="670" r="26" fill="#6f9463" />
-          <circle cx="155" cy="676" r="20" />
-          <circle cx="325" cy="676" r="22" />
-          <circle cx="370" cy="668" r="28" fill="#6f9463" />
-          <circle cx="415" cy="660" r="34" />
-        </g>
+          <!-- Lush Garden Foliage along Courtyard Edge -->
+          <g fill="#587a4e" opacity="0.92">
+            <circle cx="65" cy="662" r="32" />
+            <circle cx="110" cy="670" r="26" fill="#6f9463" />
+            <circle cx="155" cy="676" r="20" />
+            <circle cx="325" cy="676" r="22" />
+            <circle cx="370" cy="668" r="28" fill="#6f9463" />
+            <circle cx="415" cy="660" r="34" />
+          </g>
 
-        <!-- Low Carved Garden Parapet -->
-        <rect x="0" y="676" width="480" height="14" fill="#e5be9e" stroke="#b88463" stroke-width="1" />
+          <!-- Low Carved Garden Parapet -->
+          <rect x="0" y="676" width="480" height="14" fill="#e5be9e" stroke="#b88463" stroke-width="1" />
 
-        <!-- Grand Royal Palace Marble & Sandstone Courtyard Floor -->
-        <rect x="0" y="690" width="480" height="170" fill="#efe2cc" />
-        <rect x="0" y="690" width="480" height="12" fill="#b96d54" />
-        <rect x="0" y="702" width="480" height="4" fill="#d4af37" opacity="0.65" />
+          <!-- Grand Royal Palace Marble & Sandstone Courtyard Floor -->
+          <rect x="0" y="690" width="480" height="170" fill="#efe2cc" />
+          <rect x="0" y="690" width="480" height="12" fill="#b96d54" />
+          <rect x="0" y="702" width="480" height="4" fill="#d4af37" opacity="0.65" />
 
-        <g stroke="#d5bfa3" stroke-width="1.2" opacity="0.85">
-          <line x1="0" y1="734" x2="480" y2="734" />
-          <line x1="0" y1="774" x2="480" y2="774" />
-          <line x1="0" y1="820" x2="480" y2="820" />
-          <line x1="120" y1="706" x2="40" y2="860" />
-          <line x1="180" y1="706" x2="140" y2="860" />
-          <line x1="240" y1="706" x2="240" y2="860" />
-          <line x1="300" y1="706" x2="340" y2="860" />
-          <line x1="360" y1="706" x2="440" y2="860" />
-        </g>
+          <g stroke="#d5bfa3" stroke-width="1.2" opacity="0.85">
+            <line x1="0" y1="734" x2="480" y2="734" />
+            <line x1="0" y1="774" x2="480" y2="774" />
+            <line x1="0" y1="820" x2="480" y2="820" />
+            <line x1="120" y1="706" x2="40" y2="860" />
+            <line x1="180" y1="706" x2="140" y2="860" />
+            <line x1="240" y1="706" x2="240" y2="860" />
+            <line x1="300" y1="706" x2="340" y2="860" />
+            <line x1="360" y1="706" x2="440" y2="860" />
+          </g>
 
-        <g opacity="0.75">
-          <circle cx="95" cy="760" r="3" fill="#e69d24" />
-          <circle cx="148" cy="788" r="2.5" fill="#c94c63" />
-          <circle cx="205" cy="752" r="3" fill="#e69d24" />
-          <circle cx="275" cy="792" r="2.8" fill="#c94c63" />
-          <circle cx="330" cy="765" r="3" fill="#e69d24" />
-          <circle cx="395" cy="785" r="2.5" fill="#c94c63" />
-        </g>
-      </svg>
+          <g opacity="0.75">
+            <circle cx="95" cy="760" r="3" fill="#e69d24" />
+            <circle cx="148" cy="788" r="2.5" fill="#c94c63" />
+            <circle cx="205" cy="752" r="3" fill="#e69d24" />
+            <circle cx="275" cy="792" r="2.8" fill="#c94c63" />
+            <circle cx="330" cy="765" r="3" fill="#e69d24" />
+            <circle cx="395" cy="785" r="2.5" fill="#c94c63" />
+          </g>
+        </svg>
+      </div>
     </div>
-    </div>
+
     <!-- BUTTERFLY SWARM CONTAINER -->
     <div id="butterfly-layer" class="absolute inset-0 z-14 pointer-events-none"></div>
 
@@ -604,7 +605,7 @@
 
     <!-- ILLUSTRATED COUPLE WALKING LEFT-TO-RIGHT -->
     <div id="couple-track" class="couple-track">
-      <svg viewBox="0 0 190 240" class="w-44 h-56 sm:w-48 sm:h-60 couple-body drop-shadow-md">
+      <svg viewBox="0 0 190 240" class="w-40 h-52 sm:w-44 sm:h-56 couple-body drop-shadow-md">
         <defs>
           <linearGradient id="wineLehengaGrad" x1="0" y1="0" x2="1" y2="0.4">
             <stop offset="0%" stop-color="#851c38" />
@@ -727,33 +728,33 @@
     <!-- BOTTOM PROGRESS BAR & NAVIGATION -->
     <footer class="absolute bottom-0 left-3 right-3 z-40 pb-3" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
       <div class="flex items-center justify-between gap-2 mb-2 px-1">
-        <button id="prev-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur border border-amber-300/60 text-xs font-medium text-stone-700 shadow-sm hover:bg-white transition">
-          <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+        <button id="prev-btn" class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
           <span>Prev</span>
         </button>
 
-        <div id="dots-container" class="flex items-center gap-1.5"></div>
+        <div id="dots-container" class="flex items-center gap-2"></div>
 
-        <button id="next-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur border border-amber-300/60 text-xs font-medium text-stone-700 shadow-sm hover:bg-white transition">
+        <button id="next-btn" class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
           <span>Next</span>
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="w-full h-1 rounded-full bg-white/35 overflow-hidden">
+      <div class="w-full h-1.5 rounded-full bg-white/40 overflow-hidden">
         <div id="progress-bar" class="h-full bg-gradient-to-r from-[#b48a3e] to-[#d45d79] transition-all duration-500" style="width: 10%;"></div>
       </div>
     </footer>
 
     <!-- ALL EVENTS MODAL -->
     <div id="all-events-modal" class="hidden absolute inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
-      <div class="bg-[#faf6ec] rounded-2xl border border-amber-300 w-full max-h-[82%] flex flex-col shadow-2xl overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-amber-200 flex items-center justify-between">
+      <div class="bg-[#faf6ec] rounded-2xl border border-amber-300 w-full max-h-[84%] flex flex-col shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-amber-200 flex items-center justify-between">
           <div>
-            <h3 class="font-serif-royal text-2xl font-bold text-[#4a101d]">All Wedding Events</h3>
-            <p id="modal-events-subtitle" class="text-[11px] text-stone-500">Tap any event to jump to its scene</p>
+            <h3 class="font-serif-royal text-2xl sm:text-3xl font-bold text-[#4a101d]">All Wedding Events</h3>
+            <p id="modal-events-subtitle" class="text-xs sm:text-sm text-stone-600">Tap any event to jump to its scene</p>
           </div>
-          <button id="close-events-modal" aria-label="Close events" class="p-1.5 rounded-full text-stone-500 hover:bg-amber-100">
+          <button id="close-events-modal" aria-label="Close events" class="p-2 rounded-full text-stone-600 hover:bg-amber-100">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -763,35 +764,35 @@
 
     <!-- RSVP MODAL -->
     <div id="rsvp-modal" class="hidden absolute inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-[#faf6ec] rounded-2xl border border-amber-300 w-full max-w-sm p-5 shadow-2xl relative">
-        <button id="close-rsvp-btn" aria-label="Close RSVP" class="absolute top-3.5 right-3.5 p-1.5 rounded-full text-stone-500 hover:bg-amber-100">
+      <div class="bg-[#faf6ec] rounded-2xl border border-amber-300 w-full max-w-sm p-6 shadow-2xl relative">
+        <button id="close-rsvp-btn" aria-label="Close RSVP" class="absolute top-3.5 right-3.5 p-2 rounded-full text-stone-600 hover:bg-amber-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <h3 class="font-serif-royal text-2xl font-bold text-[#4a101d]">RSVP</h3>
-        <p class="text-xs text-stone-600 mt-0.5 mb-4">Let us know if you can join our celebrations.</p>
-        <form id="rsvp-form" class="space-y-3">
+        <h3 class="font-serif-royal text-3xl font-bold text-[#4a101d]">RSVP</h3>
+        <p class="text-sm text-stone-700 mt-0.5 mb-4">Let us know if you can join our celebrations.</p>
+        <form id="rsvp-form" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-medium text-stone-700 mb-1">Full Name</label>
-            <input id="rsvp-name" type="text" required placeholder="e.g. Rohan Sharma" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <label class="block text-sm font-semibold text-stone-800 mb-1">Full Name</label>
+            <input id="rsvp-name" type="text" required placeholder="e.g. Rohan Sharma" class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-amber-500" />
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-stone-700 mb-1">Attending?</label>
-              <select id="rsvp-status" class="w-full rounded-xl border border-amber-300 bg-white px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <label class="block text-sm font-semibold text-stone-800 mb-1">Attending?</label>
+              <select id="rsvp-status" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-amber-500">
                 <option value="Yes">Joyfully Accepts</option>
                 <option value="No">Regretfully Declines</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-stone-700 mb-1">Guests</label>
-              <input id="rsvp-guests" type="number" min="1" max="10" value="2" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <label class="block text-sm font-semibold text-stone-800 mb-1">Guests</label>
+              <input id="rsvp-guests" type="number" min="1" max="10" value="2" class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#8d6824] text-amber-50 font-medium text-sm hover:bg-[#75541a] transition">
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#8d6824] text-amber-50 font-semibold text-base hover:bg-[#75541a] transition">
             Confirm RSVP
           </button>
         </form>
-        <div id="rsvp-feedback" class="hidden mt-3 rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-900 text-center"></div>
+        <div id="rsvp-feedback" class="hidden mt-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-900 text-center"></div>
       </div>
     </div>
   </div>
@@ -804,7 +805,7 @@
       COUPLE_NAMES: "Anshuman & Richa",
       SEAL_INITIALS: "A&R",
       HASHTAG: "#AnshumanWedsRicha",
-      WEDDING_DATES_SUMMARY: "05TH - 11TH February, 2027",
+      WEDDING_DATES_SUMMARY: "09TH - 11TH February, 2027",
       WEDDING_CITY_VENUE: "With the blessings of Ganpati",
       COUNTDOWN_TARGET: "2027-02-09T19:00:00",
 
@@ -812,7 +813,7 @@
       SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUyWQSy-S995BP0kDzQpwuIw00jHP0UEfJYK_1270I8cgyG4jSQS3pT86TzTO4cx9EGkFFwRmAQ7Ko/pub?gid=0&single=true&output=csv",
 
       // Optional: Paste an MP3 link if you want a custom song instead of the built-in flute melody
-      MUSIC_URL: "https://sharmanshumann.github.io/wedding-invite/music.mp3",
+      MUSIC_URL: "",
 
       // Optional: Paste a Google Form link if you want "RSVP" to open your Google Form
       GOOGLE_FORM_RSVP_URL: "",
@@ -889,7 +890,7 @@
       icon.setAttribute("data-lucide", musicOn ? "volume-2" : "volume-x");
       if (window.lucide) lucide.createIcons();
 
-     if (CONFIG.MUSIC_URL && CONFIG.MUSIC_URL.startsWith("http")) {
+      if (CONFIG.MUSIC_URL && CONFIG.MUSIC_URL.startsWith("http")) {
         if (!customAudio) {
           customAudio = new Audio(CONFIG.MUSIC_URL);
           customAudio.loop = true;
@@ -1218,19 +1219,19 @@
       setTimeout(() => {
         if (sceneIdx === 0) {
           inner.innerHTML = `
-            <p class="font-serif-royal tracking-[0.22em] text-sm uppercase text-stone-700 font-semibold">
-              SAVE <span class="font-script text-2xl lowercase tracking-normal text-[#8d6824]">the</span> DATE
+            <p class="font-serif-royal tracking-[0.2em] text-base sm:text-lg uppercase text-stone-800 font-bold">
+              SAVE <span class="font-script text-3xl lowercase tracking-normal text-[#8d6824]">the</span> DATE
             </p>
-            <p class="text-[11px] tracking-[0.18em] uppercase text-stone-600 mt-1.5">TO CELEBRATE THE WEDDING OF</p>
-            <h1 class="font-script text-5xl sm:text-6xl text-[#9a7228] mt-2 leading-tight">${escapeHtml(CONFIG.COUPLE_NAMES)}</h1>
-            <p class="font-serif-royal text-sm sm:text-base font-semibold tracking-widest text-stone-700 mt-3">${escapeHtml(CONFIG.WEDDING_DATES_SUMMARY)}</p>
-            <p class="text-xs tracking-[0.14em] uppercase text-stone-600 mt-0.5">${escapeHtml(CONFIG.WEDDING_CITY_VENUE)}</p>
-            <div class="mt-3.5 inline-flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-white/75 border border-amber-300/70 shadow-sm">
-              <div class="text-center"><span id="std-days" class="font-serif-royal text-lg font-bold text-[#8d6824]">00</span><span class="block text-[9px] uppercase tracking-wider text-stone-500">Days</span></div>
-              <span class="text-amber-400">&bull;</span>
-              <div class="text-center"><span id="std-hours" class="font-serif-royal text-lg font-bold text-[#8d6824]">00</span><span class="block text-[9px] uppercase tracking-wider text-stone-500">Hrs</span></div>
-              <span class="text-amber-400">&bull;</span>
-              <div class="text-center"><span id="std-mins" class="font-serif-royal text-lg font-bold text-[#8d6824]">00</span><span class="block text-[9px] uppercase tracking-wider text-stone-500">Mins</span></div>
+            <p class="text-xs sm:text-sm font-medium tracking-[0.16em] uppercase text-stone-700 mt-1">TO CELEBRATE THE WEDDING OF</p>
+            <h1 class="font-script text-5xl sm:text-6xl text-[#8d6824] mt-2 leading-tight">${escapeHtml(CONFIG.COUPLE_NAMES)}</h1>
+            <p class="font-serif-royal text-lg sm:text-xl font-bold tracking-wider text-stone-800 mt-2.5">${escapeHtml(CONFIG.WEDDING_DATES_SUMMARY)}</p>
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-stone-700 mt-1">${escapeHtml(CONFIG.WEDDING_CITY_VENUE)}</p>
+            <div class="mt-3.5 inline-flex items-center gap-4 px-5 py-2 rounded-2xl bg-white/85 border border-amber-300/80 shadow-sm">
+              <div class="text-center"><span id="std-days" class="font-serif-royal text-2xl font-bold text-[#75541a]">00</span><span class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600">Days</span></div>
+              <span class="text-amber-500 font-bold">&bull;</span>
+              <div class="text-center"><span id="std-hours" class="font-serif-royal text-2xl font-bold text-[#75541a]">00</span><span class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600">Hrs</span></div>
+              <span class="text-amber-500 font-bold">&bull;</span>
+              <div class="text-center"><span id="std-mins" class="font-serif-royal text-2xl font-bold text-[#75541a]">00</span><span class="block text-[11px] font-semibold uppercase tracking-wider text-stone-600">Mins</span></div>
             </div>
           `;
           updateLiveCountdown();
@@ -1242,31 +1243,31 @@
             : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([ev.venue, ev.address].filter(Boolean).join(", "))}`;
           const calHref = buildGoogleCalUrl(ev);
 
-          const titleClr = isDark ? "text-[#f3d778]" : "text-[#9a7228]";
-          const mainTxt = isDark ? "text-amber-50" : "text-stone-800";
-          const subTxt = isDark ? "text-amber-200/90" : "text-stone-600";
+          const titleClr = isDark ? "text-[#f3d778]" : "text-[#8d6824]";
+          const mainTxt = isDark ? "text-amber-50" : "text-stone-900";
+          const subTxt = isDark ? "text-amber-100" : "text-stone-700";
           const noteCls = isDark
-            ? "bg-white/15 border-amber-300/40 text-amber-100"
-            : "bg-white/75 border-amber-200 text-amber-900";
+            ? "bg-white/20 border-amber-300/50 text-amber-50"
+            : "bg-white/90 border-amber-300 text-amber-950";
 
           inner.innerHTML = `
-            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100/90 border border-amber-300/70 text-[10px] font-semibold uppercase tracking-widest text-amber-900">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 border border-amber-400/80 text-xs font-bold uppercase tracking-widest text-amber-950">
               Event ${sceneIdx} of ${eventsList.length}
             </span>
             <h2 class="font-script text-4xl sm:text-5xl ${titleClr} mt-2 leading-tight">${escapeHtml(ev.event)}</h2>
-            <p class="font-serif-royal text-lg font-bold ${mainTxt} mt-2">${escapeHtml(ev.date)} &bull; ${escapeHtml(ev.timing)}</p>
-            <p class="text-xs sm:text-sm font-semibold ${mainTxt} mt-1.5">${escapeHtml(ev.venue)}</p>
-            ${ev.address ? `<p class="text-xs ${subTxt} mt-0.5">${escapeHtml(ev.address)}</p>` : ""}
-            ${ev.notes ? `<p class="inline-block mt-2 px-3 py-1 rounded-lg border text-[11px] ${noteCls}">${escapeHtml(ev.notes)}</p>` : ""}
-            <div class="mt-4 flex items-center justify-center gap-2">
+            <p class="font-serif-royal text-xl sm:text-2xl font-bold ${mainTxt} mt-2">${escapeHtml(ev.date)} &bull; ${escapeHtml(ev.timing)}</p>
+            <p class="text-base sm:text-lg font-semibold ${mainTxt} mt-1.5">${escapeHtml(ev.venue)}</p>
+            ${ev.address ? `<p class="text-sm sm:text-base font-medium ${subTxt} mt-0.5">${escapeHtml(ev.address)}</p>` : ""}
+            ${ev.notes ? `<p class="inline-block mt-2.5 px-3.5 py-1 rounded-lg border text-xs sm:text-sm font-medium ${noteCls}">${escapeHtml(ev.notes)}</p>` : ""}
+            <div class="mt-4 flex items-center justify-center gap-2.5">
               <a href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#8d6824] text-amber-50 text-xs font-medium shadow-sm hover:bg-[#75541a] transition">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#8d6824] text-amber-50 text-sm font-semibold shadow-sm hover:bg-[#75541a] transition">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
                 <span>Maps</span>
               </a>
               <a href="${escapeHtml(calHref)}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-white/90 border border-amber-300 text-stone-800 text-xs font-medium shadow-sm hover:bg-white transition">
-                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/95 border border-amber-300 text-stone-900 text-sm font-semibold shadow-sm hover:bg-white transition">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
                 <span>Save Date</span>
               </a>
             </div>
@@ -1299,8 +1300,8 @@
         const dot = document.createElement("button");
         dot.ariaLabel = i === 0 ? "Save the Date" : `Event ${i}`;
         dot.className = i === currentScene
-          ? "w-5 h-2 rounded-full bg-[#8d6824] transition-all"
-          : "w-2 h-2 rounded-full bg-amber-900/25 hover:bg-amber-900/50 transition-all";
+          ? "w-6 h-2.5 rounded-full bg-[#8d6824] transition-all"
+          : "w-2.5 h-2.5 rounded-full bg-amber-900/30 hover:bg-amber-900/50 transition-all";
         dot.addEventListener("click", () => goToScene(i));
         dots.appendChild(dot);
       }
@@ -1365,13 +1366,13 @@
       list.innerHTML = eventsList.map((ev, idx) => {
         const sceneNum = idx + 1;
         return `
-          <div class="bg-white rounded-xl border border-amber-200 p-3.5 shadow-sm flex items-start justify-between gap-3">
+          <div class="bg-white rounded-xl border border-amber-200 p-4 shadow-sm flex items-center justify-between gap-3">
             <div>
-              <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-800">Event ${sceneNum} &bull; ${escapeHtml(ev.date)}</span>
-              <h4 class="font-serif-royal text-xl font-bold text-[#4a101d]">${escapeHtml(ev.event)}</h4>
-              <p class="text-xs text-stone-600">${escapeHtml(ev.timing)} &bull; ${escapeHtml(ev.venue)}</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Event ${sceneNum} &bull; ${escapeHtml(ev.date)}</span>
+              <h4 class="font-serif-royal text-2xl font-bold text-[#4a101d]">${escapeHtml(ev.event)}</h4>
+              <p class="text-sm text-stone-700">${escapeHtml(ev.timing)} &bull; ${escapeHtml(ev.venue)}</p>
             </div>
-            <button data-jump-scene="${sceneNum}" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-medium hover:bg-amber-200 transition">
+            <button data-jump-scene="${sceneNum}" class="shrink-0 px-4 py-2 rounded-full bg-amber-100 text-amber-950 text-sm font-semibold hover:bg-amber-200 transition">
               View
             </button>
           </div>
@@ -1495,10 +1496,12 @@
       document.getElementById("crest-initials").textContent = CONFIG.SEAL_INITIALS;
       document.getElementById("crest-hashtag").textContent = CONFIG.HASHTAG;
       document.title = CONFIG.COUPLE_NAMES + " — Wedding Invitation";
+
       const corridor = document.getElementById("palace-corridor");
       const archClone = document.getElementById("palace-arch-layer").cloneNode(true);
       archClone.id = "palace-arch-layer-2";
       corridor.appendChild(archClone);
+
       await fetchEventsFromSheet();
       spawnAmbientButterflies();
       setupControls();
@@ -1506,12 +1509,14 @@
       updateNavigationUI();
       scheduleNextAuto();
       if (window.lucide) lucide.createIcons();
+
       toggleMusic(true);
       const unlockAudio = () => {
         if (!musicOn) toggleMusic(true);
       };
       document.addEventListener("pointerdown", unlockAudio, { once: true });
       document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+
       const stopMusicOnLeave = () => {
         if (customAudio) customAudio.pause();
         stopAmbientMelody();
