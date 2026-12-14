@@ -311,6 +311,15 @@
       transform: translateY(14px);
       pointer-events: none;
     }
+
+    @keyframes swipeHintPulse {
+      0%, 100% { opacity: 0.72; transform: translateX(0px); }
+      50% { opacity: 1; transform: translateX(4px); }
+    }
+
+    .swipe-hint-pill {
+      animation: swipeHintPulse 2.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
@@ -337,13 +346,16 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <button id="all-events-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
+        <button id="all-events-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
           <i data-lucide="list" class="w-4 h-4 text-amber-800"></i>
           <span>Events</span>
         </button>
-        <button id="open-rsvp-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8d6824] text-amber-50 text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#75541a] transition">
+        <button id="open-rsvp-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#8d6824] text-amber-50 text-xs sm:text-sm font-semibold shadow-sm hover:bg-[#75541a] transition">
           <i data-lucide="mail-check" class="w-4 h-4"></i>
           <span>RSVP</span>
+        </button>
+        <button id="open-guide-btn" title="How to use this invitation" aria-label="How to use this invitation" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-amber-900 shadow-sm hover:bg-white transition">
+          <i data-lucide="help-circle" class="w-4 h-4"></i>
         </button>
       </div>
     </header>
@@ -385,6 +397,10 @@
         <button id="start-journey-btn" class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8d6824] text-amber-50 text-sm sm:text-base font-semibold tracking-wide shadow-md hover:bg-[#75541a] transition">
           <span>Enter Celebration</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button id="crest-guide-btn" class="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-700 hover:bg-white transition">
+          <i data-lucide="help-circle" class="w-4 h-4 text-amber-800"></i>
+          <span>First time here? View quick guide</span>
         </button>
       </div>
     </section>
@@ -727,6 +743,11 @@
 
     <!-- BOTTOM PROGRESS BAR & NAVIGATION -->
     <footer class="absolute bottom-0 left-3 right-3 z-40 pb-3" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+      <div id="swipe-hint-bar" class="hidden flex justify-center mb-2 pointer-events-none">
+        <span class="swipe-hint-pill inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-stone-900/80 text-amber-50 text-xs font-medium shadow-md backdrop-blur-sm">
+          <span>&larr; Swipe left/right or tap Next &rarr;</span>
+        </span>
+      </div>
       <div class="flex items-center justify-between gap-2 mb-2 px-1">
         <button id="prev-btn" class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/90 backdrop-blur border border-amber-300/80 text-xs sm:text-sm font-semibold text-stone-800 shadow-sm hover:bg-white transition">
           <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -795,6 +816,79 @@
         <div id="rsvp-feedback" class="hidden mt-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-900 text-center"></div>
       </div>
     </div>
+
+    <!-- FIRST-TIME USER GUIDE MODAL -->
+    <div id="guide-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+      <div class="bg-[#faf6ec] rounded-2xl border border-amber-300 w-full max-w-md max-h-[86%] flex flex-col shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-amber-200 flex items-center justify-between bg-[#f4ebd8]">
+          <div>
+            <h3 class="font-serif-royal text-2xl sm:text-3xl font-bold text-[#4a101d]">How to Use This Invite</h3>
+            <p class="text-xs sm:text-sm text-stone-700">Quick tips for browsing the celebration</p>
+          </div>
+          <button id="close-guide-btn" aria-label="Close guide" class="p-2 rounded-full text-stone-700 hover:bg-amber-200/60">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-4 space-y-3 overflow-y-auto text-left">
+          <div class="flex items-start gap-3 bg-white rounded-xl border border-amber-200 p-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+              <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-stone-900">Swipe or Tap Prev / Next</h4>
+              <p class="text-xs sm:text-sm text-stone-700 mt-0.5">Swipe left or right anywhere on the screen—or tap <strong>Prev</strong> and <strong>Next</strong> at the bottom—to move between ceremonies.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-white rounded-xl border border-amber-200 p-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+              <i data-lucide="pause-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-stone-900">Pause to Read Slowly</h4>
+              <p class="text-xs sm:text-sm text-stone-700 mt-0.5">The invitation advances automatically. Tap <strong>Pause</strong> at the top-left anytime to stop on a ceremony, and tap <strong>Play</strong> to resume.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-white rounded-xl border border-amber-200 p-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+              <i data-lucide="list" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-stone-900">Events Button (All Ceremonies)</h4>
+              <p class="text-xs sm:text-sm text-stone-700 mt-0.5">Tap <strong>Events</strong> at the top-right to view all ceremonies in one list and jump straight to any event.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-white rounded-xl border border-amber-200 p-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-stone-900">Music On / Off</h4>
+              <p class="text-xs sm:text-sm text-stone-700 mt-0.5">Tap the <strong>Speaker</strong> icon at the top-left anytime to turn the background music on or off.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-white rounded-xl border border-amber-200 p-3.5 shadow-sm">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm sm:text-base font-bold text-stone-900">Maps, Save Date &amp; RSVP</h4>
+              <p class="text-xs sm:text-sm text-stone-700 mt-0.5">Inside each card, tap <strong>Maps</strong> for venue directions, <strong>Save Date</strong> for your calendar, or <strong>RSVP</strong> at the top-right to confirm attendance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-amber-200 bg-[#f4ebd8]">
+          <button id="guide-got-it-btn" class="w-full py-3 rounded-xl bg-[#8d6824] text-amber-50 font-semibold text-base shadow-sm hover:bg-[#75541a] transition">
+            Got it, Start Watching!
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -805,7 +899,7 @@
       COUPLE_NAMES: "Anshuman & Richa",
       SEAL_INITIALS: "A&R",
       HASHTAG: "#AnshumanWedsRicha",
-      WEDDING_DATES_SUMMARY: "09TH - 11TH February, 2027",
+      WEDDING_DATES_SUMMARY: "05TH - 11TH February, 2027",
       WEDDING_CITY_VENUE: "With the blessings of Ganpati",
       COUNTDOWN_TARGET: "2027-02-09T19:00:00",
 
@@ -813,7 +907,7 @@
       SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUyWQSy-S995BP0kDzQpwuIw00jHP0UEfJYK_1270I8cgyG4jSQS3pT86TzTO4cx9EGkFFwRmAQ7Ko/pub?gid=0&single=true&output=csv",
 
       // Optional: Paste an MP3 link if you want a custom song instead of the built-in flute melody
-      MUSIC_URL: "",
+      MUSIC_URL: "https://sharmanshumann.github.io/wedding-invite/music.mp3",
 
       // Optional: Paste a Google Form link if you want "RSVP" to open your Google Form
       GOOGLE_FORM_RSVP_URL: "",
@@ -1316,10 +1410,14 @@
       if (!isPlaying) return;
       const delay = currentScene === -1 ? 2800 : CONFIG.SECONDS_PER_SCENE * 1000;
       autoTimer = setTimeout(() => {
+        const wasIntro = currentScene === -1;
         if (currentScene < eventsList.length) {
           goToScene(currentScene + 1);
         } else {
           goToScene(0);
+        }
+        if (wasIntro) {
+          setTimeout(maybeShowFirstTimeGuide, 900);
         }
       }, delay);
     }
@@ -1402,11 +1500,13 @@
       stage.addEventListener("touchend", (e) => {
         const eventsOpen = !document.getElementById("all-events-modal").classList.contains("hidden");
         const rsvpOpen = !document.getElementById("rsvp-modal").classList.contains("hidden");
-        if (eventsOpen || rsvpOpen || e.changedTouches.length !== 1) return;
+        const guideOpen = !document.getElementById("guide-modal").classList.contains("hidden");
+        if (eventsOpen || rsvpOpen || guideOpen || e.changedTouches.length !== 1) return;
 
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          hideSwipeHint();
           if (dx < 0) {
             const next = currentScene >= eventsList.length ? 0 : currentScene + 1;
             goToScene(next);
@@ -1418,11 +1518,54 @@
       }, { passive: true });
     }
 
+    function hideSwipeHint() {
+      const hintBar = document.getElementById("swipe-hint-bar");
+      if (hintBar) hintBar.classList.add("hidden");
+    }
+
+    function showSwipeHintBriefly() {
+      const hintBar = document.getElementById("swipe-hint-bar");
+      if (!hintBar) return;
+      hintBar.classList.remove("hidden");
+      setTimeout(() => {
+        hintBar.classList.add("hidden");
+      }, 6500);
+    }
+
+    function openGuideModal() {
+      clearTimeout(autoTimer);
+      document.getElementById("guide-modal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeGuideModal() {
+      document.getElementById("guide-modal").classList.add("hidden");
+      try { localStorage.setItem("wedding_invite_guide_seen", "1"); } catch (_) {}
+      if (isPlaying) scheduleNextAuto();
+      if (currentScene >= 0) showSwipeHintBriefly();
+    }
+
+    function maybeShowFirstTimeGuide() {
+      let seen = false;
+      try { seen = localStorage.getItem("wedding_invite_guide_seen") === "1"; } catch (_) {}
+      if (!seen) {
+        openGuideModal();
+      } else {
+        showSwipeHintBriefly();
+      }
+    }
+
     function setupControls() {
       document.getElementById("start-journey-btn").addEventListener("click", () => {
         toggleMusic(true);
         goToScene(0);
+        setTimeout(maybeShowFirstTimeGuide, 900);
       });
+
+      document.getElementById("crest-guide-btn").addEventListener("click", openGuideModal);
+      document.getElementById("open-guide-btn").addEventListener("click", openGuideModal);
+      document.getElementById("close-guide-btn").addEventListener("click", closeGuideModal);
+      document.getElementById("guide-got-it-btn").addEventListener("click", closeGuideModal);
 
       document.getElementById("music-btn").addEventListener("click", () => toggleMusic());
 
@@ -1436,11 +1579,13 @@
       });
 
       document.getElementById("prev-btn").addEventListener("click", () => {
+        hideSwipeHint();
         const prev = currentScene <= 0 ? -1 : currentScene - 1;
         goToScene(prev);
       });
 
       document.getElementById("next-btn").addEventListener("click", () => {
+        hideSwipeHint();
         const next = currentScene >= eventsList.length ? 0 : currentScene + 1;
         goToScene(next);
       });
